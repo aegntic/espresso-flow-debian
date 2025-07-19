@@ -1,0 +1,133 @@
+name: Build Linux
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+        
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Setup Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+        
+    - name: Install Linux dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          build-essential \
+          libx11-dev \
+          libxkbfile-dev \
+          libsecret-1-dev \
+          libnss3-dev \
+          libgtk-3-dev \
+          libnotify-dev \
+          libasound2-dev \
+          libxtst-dev \
+          libxss-dev \
+          libatk-bridge2.0-0 \
+          libdrm-dev \
+          libxcomposite-dev \
+          libxdamage-dev \
+          libxrandr-dev \
+          libgbm-dev \
+          libxfixes-dev \
+          rpm
+          
+    - name: Install npm dependencies
+      run: npm ci
+      
+    - name: Run dependency check
+      run: npm run check-native-deps
+      
+    - name: Rebuild native modules
+      run: npm run rebuild-linux
+      
+    - name: Build React app
+      run: npm run build
+      
+    - name: Build AppImage
+      run: npm run dist:linux:appimage
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Build Debian package
+      run: npm run dist:linux:deb
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Build RPM package
+      run: npm run dist:linux:rpm
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Upload AppImage
+      uses: actions/upload-artifact@v3
+      with:
+        name: espressoFlow-linux-appimage-${{ matrix.node-version }}
+        path: dist/*.AppImage
+        
+    - name: Upload Debian package
+      uses: actions/upload-artifact@v3
+      with:
+        name: espressoFlow-linux-deb-${{ matrix.node-version }}
+        path: dist/*.deb
+        
+    - name: Upload RPM package
+      uses: actions/upload-artifact@v3
+      with:
+        name: espressoFlow-linux-rpm-${{ matrix.node-version }}
+        path: dist/*.rpm
+        
+    - name: Test AppImage
+      run: |
+        chmod +x dist/*.AppImage
+        ./dist/*.AppImage --version || true
+        
+  build-linux-arm64:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Set up QEMU
+      uses: docker/setup-qemu-action@v2
+      
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+      
+    - name: Build for ARM64
+      uses: docker/build-push-action@v4
+      with:
+        context: .
+        file: ./Dockerfile.arm64
+        platforms: linux/arm64
+        push: false
+        tags: espressoflow:arm64
+        
+    - name: Extract ARM64 build
+      run: |
+        docker create --name extract espressoflow:arm64
+        docker cp extract:/app/dist ./dist-arm64
+        docker rm extract
+        
+    - name: Upload ARM64 builds
+      uses: actions/upload-artifact@v3
+      with:
+        name: espressoFlow-linux-arm64
+        path: dist-arm64/*

@@ -1,0 +1,41 @@
+Source: espressoflow
+Section: utils
+Priority: optional
+Maintainer: espresso <engineer@espres.so>
+Build-Depends: debhelper (>= 9)
+Standards-Version: 3.9.6
+Homepage: https://www.espres.so
+
+Package: espressoflow
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+ gconf2,
+ gconf-service,
+ libnotify4,
+ libappindicator1,
+ libxtst6,
+ libnss3,
+ libxss1,
+ libasound2,
+ libatk-bridge2.0-0,
+ libgtk-3-0,
+ libx11-xcb1,
+ libdrm2,
+ libgbm1,
+ libxcomposite1,
+ libxdamage1,
+ libxfixes3,
+ libxrandr2
+Recommends: pulseaudio
+Suggests: espresso-displays-driver
+Description: Multi-screen workflow management
+ espressoFlow is engineered for your life on the move. Multi-screening 
+ for work and play is re-defined with an intuitive and intelligent 
+ software innovation – allowing you to work and configure easier than 
+ ever before.
+ .
+ Features:
+  - Intelligent display management
+  - Multi-screen workspace organization
+  - Seamless display configuration
+  - Performance optimization

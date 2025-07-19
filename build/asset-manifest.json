@@ -1,0 +1,25 @@
+{
+  "files": {
+    "main.css": "./static/css/main.95c40119.css",
+    "main.js": "./static/js/main.19724ce5.js",
+    "static/media/WorkSans-Bold.ttf": "./static/media/WorkSans-Bold.1cdef49100a51e35264a.ttf",
+    "static/media/WorkSans-Medium.ttf": "./static/media/WorkSans-Medium.905f58df4c3ad21ca78d.ttf",
+    "static/media/WorkSans-Light.ttf": "./static/media/WorkSans-Light.129690d7e7f89a06822f.ttf",
+    "static/media/WorkSans-Regular.ttf": "./static/media/WorkSans-Regular.7c5aca8a8c320a8df026.ttf",
+    "static/media/WorkSans-ExtraLight.ttf": "./static/media/WorkSans-ExtraLight.4061c55f7503e3247f62.ttf",
+    "static/media/slick.svg": "./static/media/slick.2630a3e3eab21c607e21.svg",
+    "static/media/slick.eot": "./static/media/slick.a4e97f5a2a64f0ab1323.eot",
+    "static/media/slick.ttf": "./static/media/slick.c94f7671dcc99dce43e2.ttf",
+    "static/media/slick.woff": "./static/media/slick.295183786cd8a1389865.woff",
+    "static/media/glide.svg": "./static/media/glide.66a02338e0840aceecb5.svg",
+    "index.html": "./index.html",
+    "static/media/prev-arrow-white.svg": "./static/media/prev-arrow-white.508c7085346ae4fb2564.svg",
+    "static/media/next-arrow-white.svg": "./static/media/next-arrow-white.cb6a2a2e7ec78817d30f.svg",
+    "main.95c40119.css.map": "./static/css/main.95c40119.css.map",
+    "main.19724ce5.js.map": "./static/js/main.19724ce5.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.95c40119.css",
+    "static/js/main.19724ce5.js"
+  ]
+}

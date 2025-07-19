@@ -1,0 +1,31 @@
+# udev rules for espresso displays
+# This file should be installed to /etc/udev/rules.d/
+
+# espresso 13 Display
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1a40", ATTRS{idProduct}=="0801", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a40", ATTRS{idProduct}=="0801", MODE="0666", GROUP="plugdev"
+
+# espresso 15 Display
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1a40", ATTRS{idProduct}=="0802", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a40", ATTRS{idProduct}=="0802", MODE="0666", GROUP="plugdev"
+
+# espresso 17 Display
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1a40", ATTRS{idProduct}=="0803", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a40", ATTRS{idProduct}=="0803", MODE="0666", GROUP="plugdev"
+
+# Generic espresso display support (fallback)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1a40", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a40", MODE="0666", GROUP="plugdev"
+
+# USB Serial devices (CH340, CP210x, FTDI)
+SUBSYSTEM=="tty", DRIVERS=="ch341", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="tty", DRIVERS=="cp210x", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="tty", DRIVERS=="ftdi_sio", MODE="0666", GROUP="plugdev"
+
+# Trigger device enumeration when espresso displays are connected
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="1a40", RUN+="/bin/sh -c 'echo add > /sys/class/tty/ttyUSB*/uevent'"
+
+# Create symlinks for easier identification
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a40", ATTRS{idProduct}=="0801", SYMLINK+="espresso13"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a40", ATTRS{idProduct}=="0802", SYMLINK+="espresso15"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a40", ATTRS{idProduct}=="0803", SYMLINK+="espresso17"

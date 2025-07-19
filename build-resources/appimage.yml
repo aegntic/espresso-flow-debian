@@ -1,0 +1,60 @@
+app: espressoFlow
+binpatch: true
+
+AppDir:
+  path: ./AppDir
+  
+  app_info:
+    id: com.espresso.espressoFlow
+    name: espressoFlow
+    icon: espressoFlow
+    version: !ENV ${VERSION}
+    exec: espressoFlow
+    exec_args: $@
+    
+  apt:
+    arch: amd64
+    sources:
+      - sourceline: 'deb [arch=amd64] http://archive.ubuntu.com/ubuntu/ focal main restricted universe multiverse'
+    include:
+      - gconf2
+      - gconf-service
+      - libnotify4
+      - libappindicator1
+      - libxtst6
+      - libnss3
+      - libxss1
+      - libasound2
+      - libatk-bridge2.0-0
+      - libgtk-3-0
+      - libx11-xcb1
+      - libdrm2
+      - libgbm1
+      - libxcomposite1
+      - libxdamage1
+      - libxfixes3
+      - libxrandr2
+      
+  files:
+    include:
+      - /usr/lib/x86_64-linux-gnu/libappindicator*.so.*
+      - /usr/lib/x86_64-linux-gnu/libnotify*.so.*
+      
+  runtime:
+    env:
+      APPDIR_LIBRARY_PATH: $APPDIR/usr/lib/x86_64-linux-gnu:$APPDIR/lib/x86_64-linux-gnu${APPDIR_LIBRARY_PATH:+:$APPDIR_LIBRARY_PATH}
+      
+  test:
+    fedora-30:
+      image: fedora:30
+      command: ./AppRun --version
+    debian-stable:
+      image: debian:stable
+      command: ./AppRun --version
+    ubuntu-xenial:
+      image: ubuntu:xenial
+      command: ./AppRun --version
+
+AppImage:
+  arch: x86_64
+  update-information: !ENV ${UPDATE_INFO}

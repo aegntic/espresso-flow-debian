@@ -1,0 +1,55 @@
+{
+  "name": "flowlib-linux-ae-aegntic",
+  "version": "1.0.0",
+  "description": "Linux Display Management Module for espressoFlow - Developed by ae.ltd and aegntic.ai",
+  "main": "flowliblinux.js",
+  "author": "ae.ltd Engineering Team & aegntic.ai Development Team",
+  "license": "PROPRIETARY",
+  "copyright": "Copyright (c) 2024 ae.ltd (https://ae.ltd) and aegntic.ai (https://aegntic.ai)",
+  "private": true,
+  "gypfile": true,
+  "dependencies": {
+    "node-addon-api": "^5.0.0",
+    "bindings": "^1.5.0"
+  },
+  "devDependencies": {
+    "node-gyp": "^9.0.0"
+  },
+  "scripts": {
+    "configure": "node-gyp configure",
+    "build": "node-gyp build",
+    "rebuild": "node-gyp rebuild",
+    "clean": "node-gyp clean",
+    "install": "node-gyp rebuild",
+    "test": "node test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "private"
+  },
+  "keywords": [
+    "display",
+    "monitor",
+    "linux",
+    "xrandr",
+    "ddc",
+    "i2c",
+    "ae.ltd",
+    "aegntic.ai",
+    "espressoFlow"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "config": {
+    "module_provider": "ae.ltd and aegntic.ai",
+    "module_id": "AEFL-LINUX-2024-AEGNTIC"
+  }
+}

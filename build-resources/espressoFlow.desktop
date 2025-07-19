@@ -1,0 +1,18 @@
+[Desktop Entry]
+Name=espressoFlow
+Comment=Multi-screen workflow management
+GenericName=Display Manager
+Exec=espressoFlow %U
+Terminal=false
+Type=Application
+Icon=espressoFlow
+Categories=Utility;System;Monitor;
+Keywords=display;monitor;screen;workflow;multi-screen;
+StartupNotify=true
+StartupWMClass=espressoFlow
+MimeType=x-scheme-handler/espressoflow;
+Actions=ShowWindow;
+
+[Desktop Action ShowWindow]
+Name=Show espressoFlow Window
+Exec=espressoFlow --show-window

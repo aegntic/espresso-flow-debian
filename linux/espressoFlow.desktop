@@ -1,0 +1,36 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=espressoFlow
+GenericName=Display Manager
+Comment=Display management application for espresso displays
+Keywords=display;monitor;espresso;screen;usb;portable;
+Categories=Utility;System;HardwareSettings;Monitor;
+
+# Executable
+Exec=/opt/espressoFlow/espressoFlow %U
+TryExec=/opt/espressoFlow/espressoFlow
+
+# Icon
+Icon=espressoFlow
+
+# Startup notification
+StartupNotify=true
+StartupWMClass=espressoFlow
+
+# Terminal
+Terminal=false
+
+# MIME types for associated files
+MimeType=application/x-espresso-display-config;
+
+# Actions
+Actions=minimize;settings;
+
+[Desktop Action minimize]
+Name=Start Minimized
+Exec=/opt/espressoFlow/espressoFlow --minimized
+
+[Desktop Action settings]
+Name=Open Settings
+Exec=/opt/espressoFlow/espressoFlow --settings
