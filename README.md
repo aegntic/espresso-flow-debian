@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover-16x9.jpg" alt="espresso-flow-debian — Native Linux port of espressoFlow display management software" width="100%" />
+</p>
+
 # espressoFlow for Linux (Debian/Ubuntu)
 
 Native Linux port of espressoFlow - Display management software for espresso displays.
