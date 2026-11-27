@@ -17,10 +17,10 @@ jobs:
         
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
       
     - name: Setup Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
@@ -76,19 +76,19 @@ jobs:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         
     - name: Upload AppImage
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: espressoFlow-linux-appimage-${{ matrix.node-version }}
         path: dist/*.AppImage
         
     - name: Upload Debian package
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: espressoFlow-linux-deb-${{ matrix.node-version }}
         path: dist/*.deb
         
     - name: Upload RPM package
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: espressoFlow-linux-rpm-${{ matrix.node-version }}
         path: dist/*.rpm
@@ -103,7 +103,7 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
       
     - name: Set up QEMU
       uses: docker/setup-qemu-action@v2
@@ -127,7 +127,7 @@ jobs:
         docker rm extract
         
     - name: Upload ARM64 builds
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: espressoFlow-linux-arm64
         path: dist-arm64/*
